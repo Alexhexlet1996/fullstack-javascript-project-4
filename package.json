@@ -1,0 +1,34 @@
+{
+  "name": "page-loader",
+  "version": "1.0.0",
+  "description": "[![hexlet-check](https://github.com/Alexhexlet1996/fullstack-javascript-project-4/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/Alexhexlet1996/fullstack-javascript-project-4/actions)",
+  "homepage": "https://github.com/Alexhexlet1996/fullstack-javascript-project-4#readme",
+  "bugs": {
+    "url": "https://github.com/Alexhexlet1996/fullstack-javascript-project-4/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Alexhexlet1996/fullstack-javascript-project-4.git"
+  },
+  "bin": {
+    "page-loader": "bin/page-loader.js"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^5.1.2",
+    "@vitest/ui": "^5.1.2",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "cheerio": "^1.2.0",
+    "commander": "^15.1.0"
+  }
+}
