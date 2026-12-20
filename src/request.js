@@ -3,7 +3,7 @@ import fsp from "node:fs/promises"
 import path from 'path'
 import * as cheerio from 'cheerio'
 
-export default (url, dir = process.cwd()) => {
+export default (url, dir = process.cwd(), loadingProcess = () => {}) => {
     const regexpMain = /[^a-zA-Z0-9]+/g
     const result = url.replace(/http:\/\/|https:\/\//, '').replace(regexpMain, '-')
     const fullPath = path.resolve(dir, result + '.html')
@@ -38,6 +38,8 @@ export default (url, dir = process.cwd()) => {
          $(el).attr('src', imgName)
 
          return () => { 
+          
+          loadingProcess(`✔ ${fullURL}`)
           return axios.get(fullURL, { responseType: 'arraybuffer' })
            .then((response) => fsp.writeFile(fileName, response.data)) 
         }
