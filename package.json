@@ -6,6 +6,8 @@
   "bugs": {
     "url": "https://github.com/Alexhexlet1996/fullstack-javascript-project-4/issues"
   },
+  "license": "ISC",
+  "author": "",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Alexhexlet1996/fullstack-javascript-project-4.git"
@@ -13,22 +15,23 @@
   "bin": {
     "page-loader": "bin/page-loader.js"
   },
-  "license": "ISC",
-  "author": "",
   "type": "module",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
+  "dependencies": {
+    "cheerio": "^1.2.0",
+    "commander": "^15.1.0",
+    "debug": "^4.4.3"
+  },
   "devDependencies": {
     "@vitest/coverage-v8": "^5.1.2",
     "@vitest/ui": "^5.1.2",
+    "nock": "^15.0.7",
     "oxfmt": "^0.83.0",
     "oxlint": "^1.98.0",
+    "prettier": "^3.10.3",
     "vitest": "^5.1.2"
-  },
-  "dependencies": {
-    "cheerio": "^1.2.0",
-    "commander": "^15.1.0"
   }
 }
