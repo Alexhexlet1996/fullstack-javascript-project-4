@@ -16,7 +16,7 @@
     "page-loader": "bin/page-loader.js"
   },
   "type": "module",
-  "main": "index.js",
+  "main": "src/request.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
