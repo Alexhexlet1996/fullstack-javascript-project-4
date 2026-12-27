@@ -22,7 +22,17 @@ export default (url, dir = process.cwd(), loadingProcess = () => {}) => {
   let $;
 
   return fsp
-    .mkdir(path.resolve(dir, dirName), { recursive: true })
+    .stat(dir)
+    .then((stats) => {
+      if (!stats.isDirectory()) {
+        throw Object.assign(new Error("Failed to create directory"), {
+          code: "ENOTDIR",
+          path: dir,
+        });
+      }
+      return stats;
+    })
+    .then(() => fsp.mkdir(path.resolve(dir, dirName), { recursive: true }))
     .catch((error) => {
       log("Write error %s: code %s, %O", dirName, error.code, error);
       throw Object.assign(new Error("Failed to create directory"), {
