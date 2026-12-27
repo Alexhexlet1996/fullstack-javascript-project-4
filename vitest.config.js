@@ -10,7 +10,11 @@ export default defineConfig({
           lines: 80,
         },
       },
-      exclude: [...coverageConfigDefaults.exclude, "**/__fixtures__/**", "bin/gendiff.ts"],
+      exclude: [
+        ...coverageConfigDefaults.exclude,
+        "**/__fixtures__/**",
+        "bin/gendiff.ts",
+      ],
     },
   },
 });

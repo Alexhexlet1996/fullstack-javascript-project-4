@@ -20,7 +20,6 @@ beforeEach(async () => {
 });
 
 test("returnPath", async () => {
-  // это тест на то, что наша функция возвращает путь до скачанной страницы
   nock("https://ru.hexlet.io")
     .get("/courses")
     .reply(200)
@@ -36,7 +35,6 @@ test("returnPath", async () => {
 });
 
 test("fileWriting", async () => {
-  // это тест на проверку записи содержимого страницы, использую фикстуру html
   nock("https://ru.hexlet.io")
     .get("/courses")
     .reply(200, fixtureHTML)
@@ -60,7 +58,6 @@ test("fileWriting", async () => {
 });
 
 test("queryTest", async () => {
-  //обрати внимание на этот тест. он типо не работает
   nock("https://ru.hexlet.io")
     .get("/courses")
     .reply(200, fixtureHTML)
@@ -76,11 +73,26 @@ test("queryTest", async () => {
   const testFunc = vi.fn();
   await loader(testParameter, dir, testFunc);
 
-  expect(testFunc.mock.calls).toHaveLength(8);
-  expect(testFunc).toHaveBeenNthCalledWith(1, "https://ru.hexlet.io/assets/application.css");
-  expect(testFunc).toHaveBeenNthCalledWith(2, "✔ https://ru.hexlet.io/assets/application.css");
-  expect(testFunc).toHaveBeenNthCalledWith(3, "https://ru.hexlet.io/courses");
-  expect(testFunc).toHaveBeenNthCalledWith(4, "✔ https://ru.hexlet.io/courses");
+  const calls = testFunc.mock.calls.map(([arg]) => arg);
+
+  expect(calls).toHaveLength(8);
+
+  const resources = [
+    "https://ru.hexlet.io/assets/application.css",
+    "https://ru.hexlet.io/courses",
+    "https://ru.hexlet.io/assets/professions/nodejs.png",
+    "https://ru.hexlet.io/packs/js/runtime.js",
+  ];
+
+  resources.forEach((resource) => {
+    expect(calls.filter((call) => call === resource)).toHaveLength(1);
+    expect(calls.filter((call) => call === `✔ ${resource}`)).toHaveLength(1);
+
+    const started = calls.indexOf(resource);
+    const finished = calls.indexOf(`✔ ${resource}`);
+    expect(finished).toBeGreaterThan(started);
+  });
+
   expect(nock.isDone()).toBe(true);
 });
 
@@ -88,33 +100,44 @@ test("request error test", async () => {
   let fakeDomain = "https://i-dont-exist-at-all.com";
   nock(fakeDomain).get("/test-page.html").reply(404);
 
-  await expect(loader(`${fakeDomain}/test-page.html`, dir)).rejects.toThrow("Error requesting resource");
+  await expect(loader(`${fakeDomain}/test-page.html`, dir)).rejects.toThrow(
+    "Error requesting resource",
+  );
 });
 
-test("write error check", async () => {
+test("directory error", async () => {
   // вот этот тест нужно дописать
   let fakePath = path.join(dir, "fakefile.html");
   await fsp.writeFile(fakePath, "x");
-  await expect(loader(testParameter, fakePath)).rejects.toThrow("Failed to create directory");
+  await expect(loader(testParameter, fakePath)).rejects.toThrow(
+    "Failed to create directory",
+  );
 });
 
 test("write error check", async () => {
-nock("https://ru.hexlet.io")
-  .get("/courses").reply(200, fixtureHTML)
-  .get("/assets/professions/nodejs.png").reply(200)
-  .get("/assets/application.css").reply(200)
-  .get("/packs/js/runtime.js").reply(200);
+  nock("https://ru.hexlet.io")
+    .get("/courses")
+    .reply(200, fixtureHTML)
+    .get("/courses")
+    .reply(200)
+    .get("/assets/professions/nodejs.png")
+    .reply(200)
+    .get("/assets/application.css")
+    .reply(200)
+    .get("/packs/js/runtime.js")
+    .reply(200);
 
-const writeError = Object.assign(new Error("permission denied"), { code: "EACCES" });
-const writeFileSpy = vi.spyOn(fsp, "writeFile").mockRejectedValue(writeError);
+  const writeError = Object.assign(new Error("permission denied"), {
+    code: "EACCES",
+  });
+  vi.spyOn(fsp, "writeFile").mockRejectedValue(writeError);
 
-await expect(loader(testParameter, dir)).rejects.toThrow("File write error");
-
-})
+  await expect(loader(testParameter, dir)).rejects.toThrow("File write error");
+});
 
 afterEach(async () => {
   nock.cleanAll();
   nock.enableNetConnect();
-  vi.restoreAllMocks()
+  vi.restoreAllMocks();
   await fsp.rm(dir, { recursive: true, force: true });
 });
