@@ -1,38 +1,56 @@
-# Загрузчик страниц (JS)
+# Page loader (JS)
 
-[![hexlet-check](https://github.com/Alexhexlet1996/fullstack-javascript-project-4/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/Alexhexlet1996/fullstack-javascript-project-4/actions)
+[![hexlet-check](https://github.com/Alexhexlet1996/fullstack-javascript-project-4/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/Alexhexlet1996/fullstack-javascript-project-4/actions/workflows/hexlet-check.yml)
 
-На базовом уровне научитесь работать с асинхронным кодом в JavaScript, писать тесты на Mock / Stub, работать с ошибками и исключениями, DOM, promises, async / await, работать с HTTP.
+Page Loader is a command-line utility that downloads web pages and saves them to your computer. Along with each page, it also downloads all associated resources (images, stylesheets, and JS files), allowing you to view the page even without an internet connection.
 
-Учебный проект Хекслета: https://ru.hexlet.io/programs/fullstack-javascript
-Как это должно работать: https://asciinema.org/a/dVKok25V5xW2SkjMF4LE8fZOw
-
-## Стек
+## Stack
 
 - JavaScript
 
-## Установка
-
-<!-- Опишите установку: клонирование, зависимости, переменные окружения -->
+## Installation
 
 ```bash
 git clone https://github.com/Alexhexlet1996/fullstack-javascript-project-4.git
 cd fullstack-javascript-project-4
+npm install
+```
+To run the command globally:
+
+```bash
+sudo npm link
 ```
 
-## Использование
+## Usage
 
-<!-- Добавьте примеры запуска и запись asciinema — именно это смотрит работодатель -->
+```bash
+page-loader --output /tmp https://ru.hexlet.io/courses
+```
+The --output option specifies the directory where the page
+and its resources will be saved. If it is omitted, the files
+are saved to the current working directory.
 
----
+To display the list of available options, run:
 
-<details>
-<summary>Автоматические тесты Хекслета</summary>
+```bash
+page-loader -h
+```
+Demo of the package in action
 
-Тесты запускаются на каждый коммит. За запуск отвечает файл `.github/workflows/hexlet-check.yml` — не удаляйте и не переименовывайте ни его, ни репозиторий.
+[The program's main operation](https://asciinema.org/a/1vkpxZyNc9nkEoBE)
 
-</details>
+[Error messages, error code](https://asciinema.org/a/QF1WC17sV9jvFIYg)
 
-## О Хекслете
+## Debugging
 
-[Хекслет](https://ru.hexlet.io/) — школа программирования: авторские программы обучения с практикой, поддержкой наставников и реальными проектами, которые остаются в резюме. Этот репозиторий — один из таких проектов.
+The utility uses the [debug](https://www.npmjs.com/package/debug) package
+for logging. To enable verbose logging, set the `DEBUG` environment
+variable and run:
+
+```bash
+DEBUG=page-loader page-loader --output /tmp https://ru.hexlet.io/courses
+```
+Logging demonstration
+
+[Logging](https://asciinema.org/a/cyf2hIDsoeevVbH7)
+

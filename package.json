@@ -1,0 +1,39 @@
+{
+  "name": "@hexlet/code",
+  "version": "1.0.0",
+  "description": "[![hexlet-check](https://github.com/Alexhexlet1996/fullstack-javascript-project-4/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/Alexhexlet1996/fullstack-javascript-project-4/actions)",
+  "homepage": "https://github.com/Alexhexlet1996/fullstack-javascript-project-4#readme",
+  "bugs": {
+    "url": "https://github.com/Alexhexlet1996/fullstack-javascript-project-4/issues"
+  },
+  "license": "ISC",
+  "author": "",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Alexhexlet1996/fullstack-javascript-project-4.git"
+  },
+  "bin": {
+    "page-loader": "bin/page-loader.js"
+  },
+  "type": "module",
+  "main": "src/request.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "axios": "^1.23.0",
+    "cheerio": "^1.2.0",
+    "commander": "^15.1.0",
+    "debug": "^4.4.3",
+    "listr": "^0.14.3"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^5.1.2",
+    "@vitest/ui": "^5.1.2",
+    "nock": "^15.0.7",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "prettier": "^3.10.3",
+    "vitest": "^5.1.2"
+  }
+}
