@@ -1,6 +1,6 @@
 # Page loader (JS)
 
-[![Бейдж](https://github.com/Alexhexlet1996/fullstack-javascript-project-4/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/Alexhexlet1996/fullstack-javascript-project-4/actions/workflows/hexlet-check.yml)
+[Бейдж](https://github.com/Alexhexlet1996/fullstack-javascript-project-4/actions/workflows/hexlet-check.yml/badge.svg)
 
 Page Loader is a command-line utility that downloads web pages and saves them to your computer. Along with each page, it also downloads all associated resources (images, stylesheets, and JS files), allowing you to view the page even without an internet connection.
 
