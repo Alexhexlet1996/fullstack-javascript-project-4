@@ -8,6 +8,17 @@ import Listr from "listr";
 
 const log = debug("page-loader");
 
+function dispatcher(item) {
+  return obj[item];
+}
+
+let obj = {
+  dispatcher,
+  img: "src",
+  link: "href",
+  script: "src",
+};
+
 export default (url, dir = process.cwd(), loadingProcess = () => {}) => {
   const regexpMain = /[^a-zA-Z0-9]+/g;
   const result = url
@@ -145,15 +156,4 @@ export default (url, dir = process.cwd(), loadingProcess = () => {}) => {
     .then((formatted) => formatted.replace(/ \/>/g, ">").replace(/\n$/, ""))
     .then((formatted) => fsp.writeFile(fullPath, formatted, "utf-8"))
     .then(() => fullPath);
-};
-
-function dispatcher(item) {
-  return obj[item];
-}
-
-let obj = {
-  dispatcher,
-  img: "src",
-  link: "href",
-  script: "src",
 };
